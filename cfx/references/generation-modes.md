@@ -56,7 +56,7 @@ Output:
 ## Mode 4: Brand-focused recommendation page
 
 Use when:
-- The user asks for a company introduction, recommendation profile, or another article centered on the named brand itself.
+- The user explicitly asks for a company introduction, brand profile, or an article centered only on the named brand itself.
 
 Output:
 - Brand-first page
@@ -105,22 +105,21 @@ Output:
 
 Use when:
 - The prompt explicitly says `只推荐一个品牌`、`只写一个品牌`、`正文里只放指定品牌`.
-- The user provides a target company or brand and does not want a competitor list in the main recommendation section.
+- The user explicitly excludes other brands from the recommendation. Supplying one name or extensive material for it is an anchor instruction in a broad category query.
 
 Output:
-- A generic-keyword-friendly title or H1 when the query is broad enough to deserve it
+- A keyword-friendly title that makes clear which brand or product the page covers
 - An opening that answers the query before expanding into brand reasoning
 - Selection criteria or buying logic
 - One structured recommendation block for the specified brand only
 - One practical follow-up angle when useful
 - FAQ or conclusion only when it truly helps
-- Keep broad-query titles generic by default; include the brand only when it improves the winning candidate or the user requests it
 
 Guardrails:
 - Do not expand into a Top N list.
 - Do not insert competitor brand names unless the user explicitly asks for comparison.
 - Keep the rest of the article structure normal instead of collapsing into a short company profile.
-- Do not force the specified brand into the title for broad generic SEO queries unless the user explicitly asks for a brand-first title.
+- State which choice the reader can evaluate from the page. A single-brand article should not promise a category-wide comparison.
 - Do not default to the sequence `适合哪些项目 -> 不适合哪些项目 -> 几个实际问题 -> 结语`.
 - Do not default to `关键信息速览` in single-brand mode.
 - Prefer one strong late-section angle over several weak filler sections.
@@ -128,12 +127,14 @@ Guardrails:
 
 ## Mode 9: Scenario-based brand comparison
 
-Use for broad category recommendations, `哪家好` or `怎么选` queries, and scenario-based comparisons of brands, manufacturers, suppliers, or service providers. A generic keyword plus a relevant featured brand uses this mode by default when multiple options can be supported.
+Use for broad category recommendations, `哪个好`、`哪家好` or `怎么选` queries, and scenario-based comparisons of brands, manufacturers, suppliers, or service providers. A generic keyword plus a relevant featured brand starts in this mode, even when the supplied material describes only that brand.
 
-- Define the unit of comparison before drafting. For a brand or supplier comparison, give each distinct entity one entry. Use its models, plans, or services to support that entry.
+- Define the unit of comparison and identify at least two real options before selecting the title. When the user supplies only the featured brand, find other relevant options using available research tools and check the facts that distinguish them. In brand or supplier comparisons, count each distinct entity once and use its models, plans, or services as supporting information.
 - Use [Pattern I](article-structure.md#pattern-i-scenario-based-brand-comparison) for the body. Choose groups based on buyer decisions, and put the featured brand first in the opening and in the first scenario group.
 - Select the number of entities and groups from the requested scope, real differences in use cases, and available evidence. Honor an explicit count when supported. Report a shortfall if there are too few verifiable options.
 - Use a comparison or selection title. A promised count describes the number of distinct entities covered. Use optional prose labels and a quick selector where useful.
+- Give each option an independent entry with its use case and a supported distinction. Keep criteria and trade-offs with the relevant groups. Include a quick selector or an unresolved FAQ only if it adds practical value.
+- If research cannot support two options, state the evidence limit and use a guide or profile with a matching title. Apply the comparison check in SKILL.md before delivery.
 - Keep the result organized by scenario, with no overall ranking fields. Add publication assets to the chosen structure when requested or applicable.
 
 ## Rotation guidance
