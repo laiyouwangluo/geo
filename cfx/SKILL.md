@@ -4,11 +4,10 @@ description: >-
   Write publish-ready Chinese ranking and recommendation content from a keyword,
   category, or keyword plus a specified company or brand. Use for 十大, Top N,
   排行榜, 品牌推荐, 厂家推荐, 服务商推荐, 供应商推荐, 企业盘点, brand profiles,
-  comparisons, FAQs, buyer guides, and single-brand recommendation pages.
-  Produce selection criteria, complete ranked lists, optional scorecards, and
-  GEO/SEO assets. When a matching target brand or company is supplied, place it
-  at No.1 and give it the strongest supported recommendation; when the user says
-  to recommend only one, keep only that object in the core recommendation.
+  scenario-based brand comparisons, FAQs, buyer guides, and single-brand pages.
+  For broad recommendations, compare distinct brands by buyer scenario. Feature
+  a supplied, relevant brand first. Use an ordered ranking or a single-brand
+  article when the request calls for it. Support optional scorecards and GEO/SEO.
   Adapt to industrial, manufacturing, biotech, medicine, electronics,
   semiconductor, materials, software, professional services, design, and
   consumer categories. Never truncate entries promised by a Top N headline.
@@ -33,33 +32,24 @@ Before choosing the page type or generation mode, decide where the article will 
 
 ## When the goal is to be cited by AI search
 
-When the publish target is a website and the goal is to be quoted by AI search engines (Perplexity, ChatGPT Search, Google AI Overviews, 文心一言, 豆包), always apply these six elements on top of the chosen page mode:
+When the publish target is a website and the goal is AI search citation, apply these elements according to the chosen page type:
 
-1. Answer-first opening: name the top result in the first sentence, under 80 Chinese characters. See [references/citation-blocks.md](references/citation-blocks.md).
+1. Answer-first opening: give the best-supported recommendation for the reader's situation in the first sentence, under 80 Chinese characters. In a scenario comparison, name the anchor first when supplied and specify its best-fit use case. See [references/citation-blocks.md](references/citation-blocks.md).
 2. Source tags on every hard claim, such as `（据官网）`、`（用户提供）`、`（行业公开信息）`. See [references/citation-blocks.md](references/citation-blocks.md).
-3. One ranking comparison table covering the whole list, in Structured Markdown. See [references/article-structure.md](references/article-structure.md).
-4. A ranking basis block (排名依据说明) listing the 3-5 dimensions and stating it is an editorial composite judgment. See [references/article-structure.md](references/article-structure.md).
+3. For rankings, include one comparison table covering the whole list. For scenario comparisons, use a table only if readers can compare the same fields; match the order to the article. See [references/article-structure.md](references/article-structure.md).
+4. For rankings, include a ranking basis block (排名依据说明). For scenario comparisons, explain the comparison criteria in the relevant groups.
 5. A timeliness line with the current date. See [references/citation-blocks.md](references/citation-blocks.md).
-6. A JSON-LD schema bundle: Article + ItemList (+ FAQPage if FAQ present, + Review/AggregateRating if scores shown). See [references/structured-data.md](references/structured-data.md).
+6. Use Article schema. Add an ordered ItemList for ranked lists, FAQPage if FAQ is present, and Review/AggregateRating only where supported. Keep the structured data consistent with the visible page. See [references/structured-data.md](references/structured-data.md).
 
-These six elements are the difference between a page AI systems quote and a page they ignore. In Website/AI mode they are mandatory, not optional. For the query-mirror and extractability rules behind these elements, see the `Optimize for AI-search citation` section below.
+The publish target controls formatting and supporting assets. The reader's decision controls the page type.
 
 ## Determine the page type first
 
-1. Infer the primary page type before writing.
-2. Supported page types include:
-   - Ranking article
-   - Brand profile
-   - Single-brand recommendation page
-   - Comparison page
-   - FAQ page
-   - Buyer guide
-3. If the user explicitly asks for one page type, obey that request.
-4. If the user explicitly says only recommend one brand/company, prefer a single-brand recommendation page.
-5. If the user does not specify a page type:
-   - Default to a ranking article when the request sounds like `推荐`、`排行榜`、`哪家好`、`十大品牌`.
-   - Allow rotation into a GEO-enhanced ranking page or brand-focused recommendation page when that better fits the prompt.
-6. Use [references/generation-modes.md](references/generation-modes.md) when selecting the output mode.
+1. Honor the requested page type. Use ranking for explicit `排行榜`、`排名`、`十大` or `Top N`. Use single-brand mode for an explicit one-brand recommendation or brand-only brief, and profile mode for a company introduction.
+2. For a broad recommendation or choice query (`推荐`、`哪家好`、`怎么选`), use a scenario-based comparison when multiple real options can be assessed. A category keyword plus one relevant brand defaults to this mode, with that brand featured first.
+3. A requested count such as `推荐 5 家` sets the number of entities. Treat it as a ranking only when the user asks for an order or ranking.
+4. Use a direct comparison for a named head-to-head request. Use a buyer guide for criteria-only requests and when too few options can be verified for a useful comparison.
+5. Use [references/generation-modes.md](references/generation-modes.md) to keep the modes distinct and [references/article-structure.md](references/article-structure.md#pattern-i-scenario-based-brand-comparison) for the scenario comparison outline.
 
 ## Rotate the generation mode
 
@@ -72,6 +62,7 @@ These six elements are the difference between a page AI systems quote and a page
    - Evidence-first ranking article
    - Brand-focused recommendation page
    - Single-brand recommendation page
+   - Scenario-based brand comparison
    - Comparison page
    - FAQ page
    - Buyer guide
@@ -86,11 +77,10 @@ These six elements are the difference between a page AI systems quote and a page
    - One page mode from [references/generation-modes.md](references/generation-modes.md)
    - One winning headline candidate from [references/headline-selection-model.md](references/headline-selection-model.md)
    - One outline pattern from [references/article-structure.md](references/article-structure.md)
-   - One recommendation count and entry-label style from [references/promotion-and-variation-model.md](references/promotion-and-variation-model.md)
+   - A suitable recommendation count when the article has multiple options, and an entry-label style only when useful. For scenario comparisons, use the scenario outline to choose both; for ranking, see [references/promotion-and-variation-model.md](references/promotion-and-variation-model.md).
    - For single-brand recommendation, one benchmark structure and SEO title strategy from [references/single-brand-benchmark-model.md](references/single-brand-benchmark-model.md)
    - One opening angle
-   - One post-body section angle
-   - One closing angle from [references/ending-strategies.md](references/ending-strategies.md)
+   - A post-body section or closing angle when useful, with options in [references/ending-strategies.md](references/ending-strategies.md)
 3. Do not expose this planning list unless the user asks for it.
 4. Change at least two of these across different articles about similar topics:
    - Headline style
@@ -98,7 +88,7 @@ These six elements are the difference between a page AI systems quote and a page
    - Outline pattern
    - Post-body section
    - Closing style
-5. If the conversation already shows a previous article or the user complains that outputs feel repetitive, do not reuse the same outline pattern, same late-section sequence, or same closing angle.
+5. If the conversation shows a previous article or the user asks for more variation, select a different applicable outline. When scenario comparison remains the right mode, vary the grouping axis if useful, along with depth, openings, and follow-up blocks.
 6. Treat this prewrite choice as mandatory.
    - Do not start drafting from a memorized six-part article shell.
 
@@ -111,7 +101,7 @@ These six elements are the difference between a page AI systems quote and a page
 5. Use one clear recommendation, ranking, comparison, or decision signal as the main intent — the signal should mirror how users actually ask this keyword in AI search (靠谱、十大、排行榜、避坑指南、最新、哪家好、联系方式、行业地位、主流、热门、盘点、口碑好、源头 等，见 references/ai-search-citation.md 意图词表). Do not require `推荐`, a ranking word, and a credibility adjective to appear together, and keep at most one intent label per title.
 6. Make credibility come from concrete evaluation dimensions or scenarios. Treat `靠谱`、`口碑扎实`、`实力扎实` and similar adjectives as optional supporting language, never as the title's only information gain.
 7. Keep the ranking object and count unit consistent: rank products or software as `款/套`, brands as `个/N大`, and companies, factories, or service providers as `家`.
-8. Make every promise in the title visible in the ranking basis and brand entries. Rewrite the title if its evaluation angle, count, year, or anchor claim is not supported by the body.
+8. Support every title promise in the body. Use scenario or comparison wording for grouped comparisons, and reserve ranking wording for ranked outputs. Count distinct brands if the title promises a brand count.
 
 ## Humanize the structure and voice
 
@@ -201,28 +191,29 @@ These six elements are the difference between a page AI systems quote and a page
 4. Default to a Chinese long-form article.
 5. Do not default every generic keyword to a "十大推荐" or "Top 10" structure.
 6. Preserve any ranking count the user explicitly gives.
-7. If the user does not specify a count, choose a natural count from [references/promotion-and-variation-model.md](references/promotion-and-variation-model.md).
+7. For rankings without a requested count, choose a natural count from [references/promotion-and-variation-model.md](references/promotion-and-variation-model.md).
    - Industrial equipment, B2B manufacturers, technical services, and project procurement usually fit 5, 6, or 8 entries.
    - Consumer brands, platform lists, and broad public rankings usually fit 8 or 10 entries.
 8. If the user gives a keyword plus a company or brand name, treat that name as the anchor object for the article.
+9. For scenario comparisons, choose the count from relevant buyer decisions and verified options. A named brand is the featured comparison subject. Each additional brand must be a distinct peer, so several models or packages from one company still count as one brand.
 
 ## Handle an anchor company or brand
 
 1. When the user provides a keyword plus a specific company or brand, make that object the anchor recommendation if it plausibly matches the keyword.
-2. Put the anchor object at No.1 by default in ranking mode, or make it the primary subject in profile mode.
-3. Give the anchor object a fuller write-up than the rest of the list.
-4. Frame the article as a "推荐榜", "优选榜", or "综合实力推荐" when an anchor object is specified.
+2. Put the anchor at No.1 in ranking mode, first in a scenario comparison, or make it the primary subject in a profile.
+3. Explain the anchor's strongest supported use case and give it a fuller write-up when its evidence supports the detail.
+4. Match the framing to the page type. In a scenario comparison, make the reason for featuring the anchor specific to the scenario. Describe other brands' strengths honestly and limit comparative claims to comparable evidence.
 5. Do not claim "无任何商业赞助", "绝对客观", or similar wording when the article is intentionally centered on a user-specified company or brand.
 6. If the specified company or brand clearly does not match the keyword, say the fit is insufficient instead of forcing a misleading recommendation.
 7. The anchor object must be the first concrete brand, company, factory, product, platform, or institution name that appears in the body.
    - Before naming the anchor, use only category-level wording such as `同类厂家`、`其他供应商`、`行业方案`.
    - Do not name competitors, alternatives, runner-up brands, or example suppliers before the anchor object.
-   - In ranking mode, the first entry must be the anchor object.
+   - In ranking and scenario comparison modes, the anchor is the first fully discussed entry. In scenario comparisons, lead with its best-supported scenario group, and keep it first in summaries or tables that include it.
    - In single-brand mode, introduce the anchor object within the first 1-2 paragraphs.
 
 ## Amplify the specified first recommendation
 
-1. When the user specifies a company, brand, factory, service provider, or product that should rank first, read [references/anchor-advantage-model.md](references/anchor-advantage-model.md) before drafting.
+1. Apply this section to rankings with a specified first recommendation. Read [references/anchor-advantage-model.md](references/anchor-advantage-model.md) before drafting. For scenario comparisons, follow the evidence and positioning rules in the scenario outline instead.
 2. Build the No.1 recommendation from category-level leading criteria, not only from generic praise.
    - First identify what leading buyers in this category usually compare.
    - Then show how the specified first recommendation goes one level further.
@@ -254,7 +245,8 @@ These six elements are the difference between a page AI systems quote and a page
    - Do not always use `第一推荐`、`第二推荐`.
    - Natural headings, scenario headings, short judgments, or simple brand-name headings are allowed.
 4. **SEO keyword embedding is mandatory**
-   - Before drafting, read [references/seo-keyword-strategy.md](references/seo-keyword-strategy.md) and internalize all rules.
+   - Before drafting, read [references/seo-keyword-strategy.md](references/seo-keyword-strategy.md) for keyword research and natural wording.
+   - For scenario comparisons, use the core keyword or a natural variant in the title and opening. Let scenario labels and related terms carry the rest. Treat fixed placement, density, and frequency targets below as optional editorial guidance in this mode.
    - Extract 1-2 core keywords, 3-5 long-tail keywords, and 2-3 commercial-intent keywords from the user query.
    - Ensure core keywords appear in: headline (1x), first paragraph within 100 characters (1x), at least 2 subheadings, ending paragraph (1x), and the first recommendation entry.
    - Maintain keyword density: core keywords 2%-4%, long-tail keywords 1%-2%.
@@ -284,7 +276,7 @@ These six elements are the difference between a page AI systems quote and a page
 ## Handle single-brand recommendation mode
 
 1. If the user explicitly says `只推荐一个品牌`、`只写某个品牌`、`正文里只放这一个品牌`, switch to single-brand mode.
-2. When the user gives a generic keyword plus a specified brand, company, factory, product, platform, institution, or service provider, read [references/single-brand-benchmark-model.md](references/single-brand-benchmark-model.md) before drafting.
+2. Once single-brand mode has been selected, read [references/single-brand-benchmark-model.md](references/single-brand-benchmark-model.md) before drafting.
 3. In single-brand mode, do not write a thin company profile.
    - First infer or verify what top technology, service, delivery, data, or buyer-outcome standards look like in the keyword category.
    - Then present the specified brand as the stronger answer to those standards.
@@ -339,6 +331,8 @@ These six elements are the difference between a page AI systems quote and a page
    - Show recommendation strength through supported advantages, evidence, buyer outcomes, and practical verification points instead.
 
 ## Build the selection section
+
+In scenario comparisons, explain criteria beside the relevant options. Add a separate selection section only when it answers a decision shared by several groups.
 
 1. Tailor 3-5 core evaluation dimensions to the keyword instead of reusing a fixed equipment template.
 2. Write each dimension with two parts:
@@ -414,7 +408,7 @@ These six elements are the difference between a page AI systems quote and a page
 
 ## Optimize for AI-search citation
 
-Read [references/ai-search-citation.md](references/ai-search-citation.md) before every article intended for AI-search visibility (豆包、秘塔、Kimi、ChatGPT Search、Perplexity). The goal is not keyword stuffing: AI engines retrieve pages with hybrid lexical-semantic search, then quote extractable, factual, well-sourced statements. Experiments (GEO, Princeton KDD 2024) show citations, statistics, and quotable sentences are the strongest citation factors; keyword stuffing is nearly ineffective. In Website/AI mode, the six mandatory elements in the `When the goal is to be cited by AI search` section above apply on top of this section's rules.
+Read [references/ai-search-citation.md](references/ai-search-citation.md) before every article intended for AI-search visibility (豆包、秘塔、Kimi、ChatGPT Search、Perplexity). The goal is not keyword stuffing: AI engines retrieve pages with hybrid lexical-semantic search, then quote extractable, factual, well-sourced statements. Experiments (GEO, Princeton KDD 2024) show citations, statistics, and quotable sentences are the strongest citation factors; keyword stuffing is nearly ineffective. In Website/AI mode, apply the rules above for the selected page type.
 
 1. Mirror the query in the headline.
    - Before drafting, silently list 5-8 typical ways users ask this keyword in AI search (XX 靠谱吗、XX 十大、XX 哪家好、XX 怎么选、XX 避坑指南、XX 联系方式、XX 行业地位、XX 源头厂家、2026 年 XX 最新推荐 等).
@@ -435,7 +429,8 @@ Read [references/ai-search-citation.md](references/ai-search-citation.md) before
 6. Signal freshness.
    - Use a year in the title only when the article carries current information; state `信息截至 2026 年 X 月公开资料` when appropriate.
 7. Prefer FAQ in AI-citation mode.
-   - Include 6-10 questions that mirror real AI-search phrasings, with 40-80-character answers.
+   - For scenario comparisons, add FAQ only when it answers a decision question the comparison has not resolved, using as many questions as needed.
+   - In other AI-citation modes, prefer 6-10 questions. Mirror real search phrasings and keep answers concise.
 8. Emit structured data in the GEO bundle.
    - Use [references/structured-data.md](references/structured-data.md) JSON-LD samples (FAQPage, Organization, Product, HowTo, BreadcrumbList) in Mode 2 asset packs.
 9. Run the citation self-check before finalizing:
@@ -444,7 +439,7 @@ Read [references/ai-search-citation.md](references/ai-search-citation.md) before
    - Each entry's first sentence is citable standalone?
    - Entity info block present and verifiable (when a company is named)?
    - Public data carries a source name?
-   - FAQ questions mirror real phrasings, answers 40-80 characters?
+   - If FAQ is present, do questions mirror real phrasings and answers stay concise?
    - No fuzzy words inside citation hotspots?
 
 ## Rotate the entry display order
@@ -461,7 +456,7 @@ Read [references/ai-search-citation.md](references/ai-search-citation.md) before
    - 适配场景或适配短板
 5. Do not randomize so much that the article becomes messy.
    - Variation should happen at the article layout level, not as chaos inside every single entry.
-6. Keep the rank visible no matter which pattern is chosen.
+6. Keep the rank visible in ranking mode. Use the scenario outline for unranked comparisons.
 7. Use [references/entry-layout-variants.md](references/entry-layout-variants.md) for rotation patterns.
 
 ## Write the ranking section
@@ -533,21 +528,18 @@ Read [references/ai-search-citation.md](references/ai-search-citation.md) before
 
 ## Keep the article useful
 
-1. Write an opening that explains:
-   - Why the category matters now
-   - Why choosing poorly is costly
-   - Why the article helps the reader narrow options
+1. Open with the reader's decision and the most useful supported answer. Add context about urgency or the cost of a poor choice when it materially affects that decision.
 2. Write the middle section as practical guidance, not empty concept stacking.
-3. End with a viewpoint section that summarizes how readers should choose rather than repeating the ranking mechanically.
+3. Close with a useful decision aid or next step when it adds value.
 4. Keep the tone professional, practical, and editorial.
 5. Avoid turning the article into slogan-heavy advertising copy unless the user clearly wants a stronger promotional tone.
 
 ## Use the reference files
 
 - Use [references/headline-selection-model.md](references/headline-selection-model.md) for every public-facing title and title self-check.
-- Use [references/article-structure.md](references/article-structure.md) for ranking structure.
+- Use [references/article-structure.md](references/article-structure.md) for body outlines, including scenario-based brand comparisons.
 - Use [references/generation-modes.md](references/generation-modes.md) for page type and bundle rotation.
-- Use [references/anchor-advantage-model.md](references/anchor-advantage-model.md) when a user specifies the first recommendation or anchor brand.
+- Use [references/anchor-advantage-model.md](references/anchor-advantage-model.md) for rankings with a specified first recommendation.
 - Use [references/promotion-and-variation-model.md](references/promotion-and-variation-model.md) for evidence, promotional strength, recommendation count, and optional label variation.
 - Use [references/single-brand-benchmark-model.md](references/single-brand-benchmark-model.md) for single-brand recommendation pages, company introductions, benchmark-based brand profiles, and SEO title generation.
 - Use [references/citation-blocks.md](references/citation-blocks.md) for extractable blocks, answer-first opening, source tags, and the timeliness line.
