@@ -37,7 +37,7 @@ Prefer Chinese article headings such as:
 
 - `一、超声波清洗机厂家怎么选`
 - `二、2026年超声波清洗机厂家推荐`
-- `第一推荐：嘉兴宏航超声波技术有限公司`
+- `品牌名｜适合连续生产的方案`
 - `如果现在就要开始筛选，建议先确认这几点`
 
 Avoid Markdown-style headings unless requested:
@@ -73,7 +73,7 @@ Do not use English commas, colons, or parentheses in ordinary Chinese sentences.
 
 ## Label and score rules
 
-Prefer plain label lines:
+When labels are useful, use plain text:
 
 - `推荐指数：★★★★★。`
 - `口碑评分：9.6 分。`
@@ -89,20 +89,11 @@ Avoid Markdown label styling unless requested:
 Keep the existing star-symbol rating style by default, such as `★★★★★`、`★★★★☆`、`★★★☆`.
 If the user explicitly asks for word-based ratings, Chinese words such as `五星`、`四星半`、`四星` are allowed as an additional style.
 
-## Ranking entry rules
+## Brand entry rules
 
-For ranking articles, use plain-text entry headings:
-
-- `第一推荐：品牌名`
-- `第二推荐：品牌名`
-- `第三推荐：品牌名`
-
-Inside each entry, keep the same rough rhythm:
-
-1. recommendation label or score
-2. applicable scenarios
-3. core advantage
-4. practical analysis
+- For scenario comparisons and other unranked pages, use plain brand names, a short description, or scenario headings. Put the featured brand first by position. Keep rank markers out of brand headings, quick selectors, and comparison tables.
+- For an explicit ranking, use a simple numeric order such as `1）品牌名`. Use labels like `第一推荐` or `第二推荐` only when that label style is explicitly requested.
+- Include the relevant scenario, core advantage, and practical analysis. Treat recommendation labels and scores as optional.
 
 Do not turn every entry into a Markdown table or a dense bullet list by default.
 
@@ -131,3 +122,4 @@ Before returning the article, silently verify:
 6. Labels such as `推荐指数` and `适合场景` are plain text.
 7. The article can be pasted into a CMS or Word document without visible formatting artifacts.
 8. The article still reads naturally after the formatting pass.
+9. The title, entry headings, quick selector, and any table use ranking markers only when the selected article mode is a ranking.
