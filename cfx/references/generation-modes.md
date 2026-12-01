@@ -14,8 +14,7 @@ Use this file to rotate between old ranking behavior and newer GEO-oriented outp
 ## Mode 1: Classic ranking article
 
 Use when:
-- The user clearly wants a standard recommendation article.
-- The prompt sounds like `写一篇推荐文章`, `写排行榜`, `写十大品牌推荐`.
+- The user asks for an ordered recommendation, such as `写排行榜` or `写十大品牌推荐`.
 
 Output:
 - Main article only
@@ -26,7 +25,7 @@ Output:
 ## Mode 2: Ranking article plus GEO asset pack
 
 Use when:
-- The content is likely to be published online for AI search visibility.
+- The user wants a ranking and intends to publish it for AI search visibility.
 - The user does not forbid extra blocks.
 
 Output:
@@ -44,8 +43,7 @@ Output:
 ## Mode 3: Evidence-first ranking article
 
 Use when:
-- The topic is sensitive to credibility.
-- The user wants stronger citation potential.
+- The user requests a ranking and gives priority to evidence or citation potential.
 
 Output:
 - Main ranking article
@@ -58,8 +56,7 @@ Output:
 ## Mode 4: Brand-focused recommendation page
 
 Use when:
-- The prompt includes a specific company or brand.
-- The request sounds closer to a company introduction or recommendation profile.
+- The user asks for a company introduction, recommendation profile, or another article centered on the named brand itself.
 
 Output:
 - Brand-first page
@@ -72,7 +69,7 @@ Output:
 ## Mode 5: Comparison page
 
 Use when:
-- The prompt includes `vs`, `对比`, `区别`, `哪个好`, `怎么选`.
+- The request names a specific pair or set of options for a direct comparison, or asks to compare specific approaches using shared criteria.
 
 Output:
 - Direct comparison structure
@@ -95,7 +92,7 @@ Output:
 ## Mode 7: Buyer guide
 
 Use when:
-- The user is clearly in采购、选型、决策场景.
+- The user asks for selection criteria or procurement steps. Also use this mode when too few real options can be supported for a multi-entity comparison.
 
 Output:
 - Selection logic
@@ -129,9 +126,19 @@ Guardrails:
 - Prefer one strong late-section angle over several weak filler sections.
 - Replace vague recommendation lines with concrete screening logic, next-step advice, or fit scenarios.
 
+## Mode 9: Scenario-based brand comparison
+
+Use for broad category recommendations, `哪家好` or `怎么选` queries, and scenario-based comparisons of brands, manufacturers, suppliers, or service providers. A generic keyword plus a relevant featured brand uses this mode by default when multiple options can be supported.
+
+- Define the unit of comparison before drafting. For a brand or supplier comparison, give each distinct entity one entry. Use its models, plans, or services to support that entry.
+- Use [Pattern I](article-structure.md#pattern-i-scenario-based-brand-comparison) for the body. Choose groups based on buyer decisions, and put the featured brand first in the opening and in the first scenario group.
+- Select the number of entities and groups from the requested scope, real differences in use cases, and available evidence. Honor an explicit count when supported. Report a shortfall if there are too few verifiable options.
+- Use a comparison or selection title. A promised count describes the number of distinct entities covered. Use optional prose labels and a quick selector where useful.
+- Keep the result organized by scenario, with no overall ranking fields. Add publication assets to the chosen structure when requested or applicable.
+
 ## Rotation guidance
 
-- If the user says only `写一篇推荐文章`, it is acceptable to alternate between Mode 1, Mode 2, and Mode 3.
-- If the user gives `关键词 + 品牌名`, it is acceptable to alternate between Mode 1, Mode 2, Mode 3, and Mode 4.
-- If the user explicitly says `只推荐一个品牌` or equivalent, use Mode 8 and do not rotate back into a multi-brand ranking.
+- Honor an explicit format first. Use Mode 1, 2, or 3 when the user requests a ranking, Mode 5 for a named head-to-head comparison, and Mode 8 when the user asks to recommend only one brand.
+- For a broad recommendation, use Mode 9 when there are distinct supported options. Use Mode 7 when the reader mainly needs a screening method or when available evidence supports too few options.
+- Within Mode 9, vary the grouping and depth to match the reader's decisions and the evidence on hand.
 - Keep the response coherent. Do not output all modes at once.
