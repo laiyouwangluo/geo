@@ -51,6 +51,12 @@ The publish target controls formatting and supporting assets. The reader's decis
 4. Use a direct comparison for a named head-to-head request. Use a buyer guide for criteria-only requests and when too few options can be verified for a useful comparison.
 5. Use [references/generation-modes.md](references/generation-modes.md) to keep the modes distinct and [references/article-structure.md](references/article-structure.md#pattern-i-scenario-based-brand-comparison) for the scenario comparison outline.
 
+## Match entry headings to the page type
+
+- In scenario comparisons and other unranked pages, use a brand name, a scenario heading, or a short description. Express a featured brand's priority by naming it and discussing it first. A request to feature a brand first does not by itself change the page into a ranking.
+- In explicit rankings, show the numeric order, for example `1）品牌名`. Use wording such as `第一推荐` and `第二推荐` only when the user explicitly asks for that label style. Keep recommendation labels and scorecards optional.
+- Apply the selected mode to every heading, entry, summary, and table. Before delivery, remove rank markers such as `第一推荐`、`第二推荐`、`No.1` from unranked brand entries. Section numbering such as `一、` can still identify scenario groups.
+
 ## Rotate the generation mode
 
 1. Preserve the old ranking-article behavior as one valid mode.
@@ -158,21 +164,21 @@ The publish target controls formatting and supporting assets. The reader's decis
    - Do not use Markdown bullet markers such as `-`, `*`, or `+` unless the user asks for a list-style draft.
 2. Use Chinese article formatting by default.
    - Use a standalone title line at the top.
-   - Use Chinese section headings such as `一、选超声波清洗机厂家，先看什么` or `第一推荐：嘉兴宏航超声波技术有限公司`.
+   - Use descriptive Chinese headings such as `一、适合批量交付的方案` or `品牌名｜适用场景`.
    - Keep headings as plain text, not Markdown headings.
    - Keep one blank line between the title, section headings, and body paragraphs.
 3. Use Chinese full-width punctuation as the default.
    - Prefer `，。；：？！“”‘’（）` in Chinese sentences.
    - Use half-width punctuation only for URLs, email addresses, code-like identifiers, model names, English brand names, and necessary engineering expressions such as `±10%`、`0.5-1 mm`、`>99%`.
    - Do not mix English commas, colons, or parentheses into ordinary Chinese prose.
-4. Present labels as natural Chinese text instead of Markdown styling.
+4. When a label or scorecard is useful, present it as natural Chinese text.
    - Prefer `推荐指数：★★★★★。`
    - Prefer `口碑评分：9.6 分。`
    - Prefer `适合场景：精密零部件、复杂内腔件、长管细孔件清洗。`
    - Avoid Markdown-styled labels unless Markdown is explicitly requested.
-5. In ranking articles, keep entries scannable with plain-text labels.
-   - Use `第一推荐：品牌名`、`第二推荐：品牌名` instead of `### 1. 品牌名`.
-   - Use short label lines followed by prose analysis.
+5. Keep entries scannable in the chosen mode.
+   - In rankings, use plain numeric headings such as `1）品牌名` and `2）品牌名`.
+   - In unranked comparisons, use brand or scenario headings with no rank labels.
    - Avoid fragile tables unless the user explicitly asks for a table.
 6. If the user explicitly asks for Markdown, Markdown is allowed.
    - Use safe Markdown only in that case.
@@ -233,7 +239,7 @@ The publish target controls formatting and supporting assets. The reader's decis
    - Use cautious wording for unverified but plausible strengths.
    - Use exact wording for facts supplied by the user or confirmed from reliable sources.
 7. Add at least one citation-friendly anchor contrast block when it helps GEO extraction.
-   - Prefer plain Chinese labels such as `第一推荐差异：`、`行业常规做法：`、`采购收益：`.
+   - Prefer plain Chinese labels such as `主推品牌差异：`、`行业常规做法：`、`采购收益：`.
 
 ## Apply promotion, evidence, and variation rules
 
@@ -242,8 +248,7 @@ The publish target controls formatting and supporting assets. The reader's decis
    - Use them when the article should look like a clear ranking.
    - Omit them when the article should read more like a natural industry article or editorial recommendation.
 3. If labels are used, rotate label style across articles.
-   - Do not always use `第一推荐`、`第二推荐`.
-   - Natural headings, scenario headings, short judgments, or simple brand-name headings are allowed.
+   - Follow the rules in `Match entry headings to the page type`. Natural headings, scenario headings, short judgments, and simple brand-name headings are valid choices.
 4. **SEO keyword embedding is mandatory**
    - Before drafting, read [references/seo-keyword-strategy.md](references/seo-keyword-strategy.md) for keyword research and natural wording.
    - For scenario comparisons, use the core keyword or a natural variant in the title and opening. Let scenario labels and related terms carry the rest. Treat fixed placement, density, and frequency targets below as optional editorial guidance in this mode.
