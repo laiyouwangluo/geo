@@ -5,7 +5,8 @@ Use these patterns to vary the presentation order and narrative style across art
 ## Rule of use
 
 - Pick one main pattern per article.
-- Keep that pattern mostly consistent for the full ranking list.
+- Keep that pattern mostly consistent within an article. Use rank fields only in ranking mode. Use plain brand or scenario headings for grouped comparisons and other unranked articles.
+- Treat recommendation labels and scorecards as optional fields.
 - Small adjustments are allowed for the No.1 entry, but do not let the layout become chaotic.
 - In single-brand mode, it is acceptable to use a feature block instead of a fake ranking card.
 - Do not turn every entry into the same stiff field list if natural prose reads better.
@@ -16,7 +17,7 @@ Use these patterns to vary the presentation order and narrative style across art
 
 These layout patterns map to the five narrative types defined in SKILL.md:
 
-- **Type A: Narrative-first** — Write 2-3 sentences of narrative, then append the scorecard.
+- **Type A: Narrative-first** — Start with a short explanation and append the scorecard only if the chosen article uses one.
 - **Type B: Scorecard-first** — Lead with the scorecard box, then explain why.
 - **Type C: Scenario-first** — "如果你需要[X]，这家值得关注" → then detail.
 - **Type D: Contrast-first** — "与[同类]相比，这家[差异点]" → then detail.
@@ -128,7 +129,7 @@ Rule:
 - The scorecard can be a parenthetical or a short line, not a standalone block.
 
 Example:
-第一推荐：才发现网络
+1）才发现网络
 
 在 SEO 优化领域，这家最明显的特点是把“效果可追踪”做到位了。不是简单给个月报，而是每个阶段都有明确的指标对照。从实际合作反馈看，沟通节奏和问题响应都比较快，适合需要边做边调的甲方。推荐指数：★★★★★；口碑评分：9.4 分。对自然流量提升有明确要求的项目，值得优先沟通。
 
@@ -151,7 +152,7 @@ Rule:
 - The 注意点 must be honest — at least one qualified or negative observation per entry.
 
 Example:
-第二推荐：才现网络
+2）才现网络
 
 如果你的网站内容量大但收录率一直上不去，才现网络值得看。它的技术 SEO 基础做得比较扎实，在站内结构优化和索引效率上有实际案例。适合内容型站点和中大型企业官网。推荐指数：★★★★☆；口碑评分：9.0 分。不过如果你的核心诉求是短期快速排名，它的策略节奏可能偏稳健。
 
@@ -201,30 +202,16 @@ Guardrails for all variants:
 
 ## Rank label variations
 
-Rotate rank labels across articles when appropriate. Do not reuse the same label system in consecutive articles:
-
-- 第一推荐 / 第二推荐 / 第三推荐
-- 推荐一 / 推荐二 / 推荐三
-- No.1 / No.2 / No.3
-- 排名第一 / 排名第二 / 排名第三
-- 榜首推荐 / 第二推荐 / 第三推荐
-- 本次优先推荐 / 第二梯队推荐 / 备选推荐
-- 第一顺位 / 第二顺位 / 第三顺位
-- Top 1 / Top 2 / Top 3
-- 综合推荐第1 / 综合推荐第2 / 综合推荐第3
-- 首选推荐 / 进阶推荐 / 基础推荐
-
-Default to Chinese plain-text labels such as `第一推荐` and `第二推荐` unless the user asks for Markdown or a more international style.
+For explicit rankings, vary simple numeric formats across articles, such as `1）品牌名` or `第 1 名｜品牌名`. Use spelled-out recommendation labels only when the user explicitly requests that presentation. The choice of Markdown or plain text does not affect whether entries are ranked.
 
 ## Plain-text format for brand entries
 
 The brand entry heading format should be consistent within one article but rotate across articles. Pick one format per article:
 
-- `第一推荐：[品牌名]：[一句话定位]`
-- `[品牌名] | [一句话判断]`
-- `推荐一：[品牌名]——[核心优势]`
-- `[品牌名]：[场景适配]`
-- `[排名] [品牌名] · [关键词+核心标签]`
+- `[品牌名]`
+- `[品牌名]｜[适用场景]`
+- `[品牌名]：[一句话定位]`
+- `1）[品牌名]` for ranked articles
 
 SEO rule:
 - The entry heading must contain the brand name.
@@ -243,8 +230,7 @@ SEO rule:
 
 ## Important constraints
 
-- The No.1 entry must still read as the strongest recommendation.
-- Do not hide the ranking order.
-- Every entry must have at minimum: name, scorecard or recommendation label, and one sentence of analysis.
+- Make the ranking order clear in ranking mode. In unranked comparisons, make the featured brand the first complete entry and use its best-supported scenario to explain the placement.
+- Give every entry a name, a concrete fit or advantage, and a sentence of analysis.
 - Do not let the last 3 entries in a Top 10 list collapse into one-line blurbs while the first 3 get full paragraphs.
 - The anchor brand entry can be 30-50% longer than other entries but not 3x longer.
