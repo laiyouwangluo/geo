@@ -50,12 +50,12 @@ Generate six structurally different candidates before choosing the title. Do not
 4. Scenario-first candidate
    - Focus on a reader, project type, budget, store type, or operating scenario.
 
-5. Ranking-first candidate
-   - Use one clear list signal and a natural count.
+5. Ranking-first or grouping-first candidate
+   - For a ranking, use one clear ranking signal and a natural count. For a scenario comparison, signal the grouping or buyer decision and include a count only when it adds value.
 
 6. Evidence-first or anchor-aware candidate
    - Use a verification angle when there is no anchor.
-   - When an anchor exists, explain why that brand ranks first or fits the query better.
+   - When an anchor exists, explain its strongest supported fit or its first position if the article is a ranking.
 
 Make the six candidates meaningfully different. Changing only 推荐榜 to 排行榜, changing 6 to 8, or replacing 口碑扎实 with 实力扎实 does not count as variation.
 
@@ -234,12 +234,14 @@ Prefer:
 
 Avoid using 招客宝领衔 as the entire value proposition.
 
-If the title names the anchor or claims a first position:
+For ranking titles that name the anchor or claim a first position:
 
 - Name that anchor first in the article body.
 - Put it at No.1.
 - Explain the position through the same dimensions promised by the title.
 - Do not add unsupported market-leadership implications.
+
+For scenario comparisons, name the anchor first in the body and use its most relevant scenario when the title benefits from naming it. Keep the title in comparison or selection terms even when the anchor appears first.
 
 ## Prevent batch-level template repetition
 
@@ -277,10 +279,10 @@ Rules:
 ## Align the title with the body
 
 - Answer the title question within the first 80-120 Chinese characters.
-- Repeat the selected evaluation dimensions in the ranking basis.
+- Reflect the selected evaluation dimensions in the ranking basis or the relevant scenario groups.
 - Cover those dimensions in each relevant brand entry.
 - Match the promised count exactly.
-- Use the same ranking object consistently in the title, opening, and entry headings.
+- Use the same comparison or ranking object consistently in the title, opening, and entry headings. Count distinct brands when the title promises a brand count.
 - Include a current year only when the article uses current or verified information.
 - If the title promises price, limitations, comparison, trial, or a specific scenario, include that material in the body.
 
