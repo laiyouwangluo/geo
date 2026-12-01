@@ -46,9 +46,9 @@ The publish target controls formatting and supporting assets. The reader's decis
 ## Determine the page type first
 
 1. Honor the requested page type. Use ranking for explicit `排行榜`、`排名`、`十大` or `Top N`. Use single-brand mode for an explicit one-brand recommendation or brand-only brief, and profile mode for a company introduction.
-2. For a broad recommendation or choice query (`推荐`、`哪家好`、`怎么选`), use a scenario-based comparison when multiple real options can be assessed. A category keyword plus one relevant brand defaults to this mode, with that brand featured first.
+2. For a broad category recommendation or choice query (`推荐`、`哪个好`、`哪家好`、`怎么选`), select scenario comparison. A named brand supplies the first featured entry. Detailed material for that brand supplies evidence for its entry; the article scope stays multi-brand unless the user explicitly requests otherwise. Use the fallback in step 4 when the comparison cannot be supported.
 3. A requested count such as `推荐 5 家` sets the number of entities. Treat it as a ranking only when the user asks for an order or ranking.
-4. Use a direct comparison for a named head-to-head request. Use a buyer guide for criteria-only requests and when too few options can be verified for a useful comparison.
+4. Use a direct comparison for a named head-to-head request. Use a buyer guide for criteria-only requests. For comparison requests, use available research tools to identify relevant alternatives before deciding that too few options can be verified. If fewer than two options can be supported, state the limitation and use a title that accurately describes the available guide or profile.
 5. Use [references/generation-modes.md](references/generation-modes.md) to keep the modes distinct and [references/article-structure.md](references/article-structure.md#pattern-i-scenario-based-brand-comparison) for the scenario comparison outline.
 
 ## Match entry headings to the page type
@@ -81,6 +81,7 @@ The publish target controls formatting and supporting assets. The reader's decis
 1. Before drafting, silently choose one combination for the current article.
 2. The combination should include:
    - One page mode from [references/generation-modes.md](references/generation-modes.md)
+   - For a comparison, the names of at least two real, distinct options and one decision-relevant distinction for each. Confirm this coverage before choosing the title.
    - One winning headline candidate from [references/headline-selection-model.md](references/headline-selection-model.md)
    - One outline pattern from [references/article-structure.md](references/article-structure.md)
    - A suitable recommendation count when the article has multiple options, and an entry-label style only when useful. For scenario comparisons, use the scenario outline to choose both; for ranking, see [references/promotion-and-variation-model.md](references/promotion-and-variation-model.md).
@@ -109,13 +110,18 @@ The publish target controls formatting and supporting assets. The reader's decis
 7. Keep the ranking object and count unit consistent: rank products or software as `款/套`, brands as `个/N大`, and companies, factories, or service providers as `家`.
 8. Support every title promise in the body. Use scenario or comparison wording for grouped comparisons, and reserve ranking wording for ranked outputs. Count distinct brands if the title promises a brand count.
 
+## Verify the comparison before delivery
+
+- Read the article title and body together. A category-level `哪个好` or `哪家好` comparison needs independently developed entries for at least two real options. A named alternative counts only if the body gives its fit and one supported difference. Product variants from one brand count as one brand in a brand comparison.
+- For an explicit single-brand brief, keep the title clear about its scope. For a comparison brief with only one developed option in the draft, go back to research and rebuild the body. Use the evidence-limited fallback if a useful comparison remains unavailable.
+- Keep purchasing criteria beside the entries they help compare. Prefer an actionable quick selector when the choices are complex. Keep FAQ and separate background, limitations, or conclusion sections only when they contribute distinct information.
+
 ## Humanize the structure and voice
 
 1. Treat the skill as an editorial writing guide, not a fixed six-section template.
 2. Do not repeatedly end articles with the same sequence such as `选型建议与验证清单 -> 常见问题 -> 总结`.
 3. FAQ is optional.
-   - Use it when the user explicitly asks for FAQ, the topic has strong search intent, or GEO mode clearly benefits from it.
-   - Do not append FAQ by habit.
+   - Add it when requested or when it resolves a reader question that the body leaves open.
 4. Summary is optional as a standalone heading.
    - It can be replaced by a short judgment paragraph, a risk reminder, a shortlist method, or one closing viewpoint.
 5. After the ranking body, usually keep only 1-2 follow-up sections unless the user explicitly wants a longer buyer guide.
@@ -139,19 +145,9 @@ The publish target controls formatting and supporting assets. The reader's decis
    - Delivery reliability
    - File handoff or proofing workflow
    - Price structure or hidden cost points
-11. **Anti-AI detection and human-like writing requirements**
-    - Before drafting, read [references/human-writing-style.md](references/human-writing-style.md) and internalize all rules.
-    - Use first-person expressions (我/我们/小编/笔者) at least 3 times in the article.
-    - Include fuzzy wording (大概/可能/感觉/左右) at least 2 times.
-    - Add emotional expressions (感叹/吐槽/夸张) at least 2 times.
-    - Use 3-5 industry slang or internet terms naturally.
-    - Insert at least 1 parenthetical aside or interruptive comment.
-    - Ask the reader at least 1 direct question.
-    - Strictly avoid AI-typical phrases such as `综上所述`, `首先...其次...最后`, `值得注意的是`, `随着...的发展`.
-    - Ensure entry lengths vary by at least 30% (some long, some short).
-    - Include concrete usage scenarios, not just parameter lists.
-    - Run the self-check list from [references/human-writing-style.md](references/human-writing-style.md) before finalizing.
-    - Adjust tone and format according to the target platform (知乎/小红书/公众号).
+11. Use [references/human-writing-style.md](references/human-writing-style.md) for natural wording and attribution.
+    - Use concrete buyer scenarios and vary detail with the decision and evidence. Treat first person, reader questions, and asides as optional.
+    - Describe firsthand use, interviews, fieldwork, and tests only when supplied as genuine experiences or actually performed and documented. Attribute the experience to the person who had it.
 
 ## Default to Chinese publish-ready plain text
 
@@ -289,8 +285,7 @@ The publish target controls formatting and supporting assets. The reader's decis
    - If exact data is unavailable, use data-aware evaluation language instead of inventing numbers.
 4. Generate the title with [references/headline-selection-model.md](references/headline-selection-model.md), then use [references/single-brand-benchmark-model.md](references/single-brand-benchmark-model.md) for the benchmark and brand-positioning logic.
    - Do not reuse a fixed title template.
-   - Make the title keyword-first, search-intent-friendly, and commercially attractive.
-   - The brand may appear in the title when useful, but the title should not sacrifice generic keyword SEO.
+   - Keep the category keyword natural and make the page's single-brand scope clear, usually by naming the brand or its product. Use a supported fit or use case as the title angle.
 5. In single-brand mode, keep a normal article shell, but do not force a fixed five-part template:
    - Opening
    - Industry benchmark or selection logic
@@ -298,10 +293,8 @@ The publish target controls formatting and supporting assets. The reader's decis
    - 3-5 concrete advantage dimensions when the article needs depth
    - One practical follow-up angle when useful
    - Short close only if it truly helps
-6. For broad SEO queries such as `[地域]+[品类]+哪家好`、`[关键词]怎么选`、`[关键词]推荐`、`[关键词]靠谱吗`, prioritize the generic keyword and the user question in the title first.
-   - Do not force the specified brand into the title unless the user explicitly asks for a brand-first title.
-7. In these broad-query pages, the H1 may stay generic or semi-generic.
-   - Introduce the specified brand in the first 1-2 paragraphs and the core recommendation block instead of forcing it into every heading.
+6. When the user explicitly requests one brand and also supplies a broad SEO query, keep the keyword and narrow the title's promise to that brand or product.
+7. Introduce the specified brand in the first 1-2 paragraphs and the core recommendation block.
 8. In the opening, answer the query within roughly the first 80-120 Chinese characters.
    - First clarify the screening logic.
    - Then land on why the specified brand is the focus of this page.
@@ -525,6 +518,7 @@ Read [references/ai-search-citation.md](references/ai-search-citation.md) before
    - You verify it from reliable sources.
 3. Do not invent percentages, customer lists, certifications, patents, market share, founding years, or case-study numbers.
 4. Do not fabricate "调研结论", "复购率", "满意度", or "服务上百家" style claims unless the user provides them or you verify them.
+   - Attribute vendor-reported claims and preserve the applicable conditions. State guarantees about performance, rights, approvals, or compliance only to the extent supported by the underlying terms or evidence.
 5. If exact proof is unavailable but the article still needs a strong professional tone, use cautious phrasing such as:
    - "在该领域有较强积累"
    - "常见于相关场景"
